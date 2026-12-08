@@ -1,9 +1,6 @@
 package edu.course.lab06;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
+import java.util.*;
 
 public class PTAnalytics {
     public ArrayList<ProjectTask> tasks;
@@ -41,29 +38,37 @@ public class PTAnalytics {
     }
 
 
-    public void sortByEstimatedHours(ArrayList<ProjectTask> arr, int low, int high) {
+    public List<ProjectTask> sortByEstimatedHours(List<ProjectTask> tasks) {
+        if (tasks == null || tasks.isEmpty()) {
+            return new ArrayList<>();
+        }
+
+        List<ProjectTask> copy = new ArrayList<>(tasks);
+        Comparator<ProjectTask> byHours = Comparator.comparingInt(ProjectTask::getEstimatedHours);
+
+        quickSort(copy, 0, copy.size() - 1, byHours);
+        return copy;
+    }
+
+    private void quickSort(List<ProjectTask> arr, int low, int high, Comparator<ProjectTask> comparator) {
         if (low < high) {
+            int pivotIndex = partition(arr, low, high, comparator);
 
-            int pivotIndex = partition(arr, low, high);
-
-
-            sortByEstimatedHours(arr, low, pivotIndex - 1);
-            sortByEstimatedHours(arr, pivotIndex + 1, high);
+            quickSort(arr, low, pivotIndex - 1, comparator);
+            quickSort(arr, pivotIndex + 1, high, comparator);
         }
     }
 
-    private static int partition(ArrayList<ProjectTask> arr, int low, int high) {
-
-        int pivot = arr.get(high).getEstimatedHours();
+    private int partition(List<ProjectTask> arr, int low, int high, Comparator<ProjectTask> comparator) {
+        ProjectTask pivot = arr.get(high);
         int i = low - 1;
-        for (int j = low; j < high; j++) {
 
-            if (arr.get(j).getEstimatedHours() <= pivot) {
+        for (int j = low; j < high; j++) {
+            if (comparator.compare(arr.get(j), pivot) <= 0) {
                 i++;
                 Collections.swap(arr, i, j);
             }
         }
-
 
         Collections.swap(arr, i + 1, high);
         return i + 1;

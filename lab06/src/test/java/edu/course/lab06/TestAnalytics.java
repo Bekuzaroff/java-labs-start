@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -57,18 +58,20 @@ public class TestAnalytics {
     }
 
     @Test
-    public void testSortByHours(){
+    public void testSortByHours() {
         Helper h = new Helper();
+        ArrayList<ProjectTask> originalTasks = new ArrayList<>(h.tasks);
 
         PTAnalytics analytics = new PTAnalytics(h.tasks);
 
-        ArrayList<ProjectTask> tasks2 = new ArrayList<>();
+        ArrayList<ProjectTask> expected = new ArrayList<>();
+        expected.add(h.tasks.get(1));
+        expected.add(h.tasks.get(0));
 
-        tasks2.add(h.tasks.get(1));
-        tasks2.add(h.tasks.get(0));
+        List<ProjectTask> actual = analytics.sortByEstimatedHours(h.tasks);
 
-        analytics.sortByEstimatedHours(h.tasks, 0, h.tasks.size() - 1);
-
-        assertEquals(tasks2, h.tasks);
+        assertEquals(expected, actual);
+        assertEquals(originalTasks, h.tasks);
     }
+
 }
