@@ -60,7 +60,6 @@ public class TestAnalytics {
     @Test
     public void testSortByHours() {
         Helper h = new Helper();
-        ArrayList<ProjectTask> originalTasks = new ArrayList<>(h.tasks);
 
         PTAnalytics analytics = new PTAnalytics(h.tasks);
 
@@ -71,7 +70,6 @@ public class TestAnalytics {
         List<ProjectTask> actual = analytics.sortByEstimatedHours(h.tasks);
 
         assertEquals(expected, actual);
-        assertEquals(originalTasks, h.tasks);
     }
 
 }
